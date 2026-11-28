@@ -36,152 +36,157 @@
         <div class="container">
           <div id="layout-groups">
 
-            <!-- Column 1: Media (+ Media Utilities sub-group) -->
+            <!-- Column 1: Monitoring -->
             <div class="services-group">
-              <button type="button" class="group-toggle" aria-expanded="true" data-group="media">
-                <div class="service-group-icon" style="-webkit-mask-image:url('https://cdn.jsdelivr.net/npm/@mdi/svg@latest/svg/play-box-multiple.svg');mask-image:url('https://cdn.jsdelivr.net/npm/@mdi/svg@latest/svg/play-box-multiple.svg');"></div>
-                <h2 class="service-group-name">Media</h2>
+              <button type="button" class="group-toggle" aria-expanded="true" data-group="monitoring">
+                <div class="service-group-icon" style="-webkit-mask-image:url('https://cdn.jsdelivr.net/npm/@mdi/svg@latest/svg/monitor-dashboard.svg');mask-image:url('https://cdn.jsdelivr.net/npm/@mdi/svg@latest/svg/monitor-dashboard.svg');"></div>
+                <h2 class="service-group-name">Monitoring</h2>
                 <svg class="group-chevron" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
                   <path fill="none" d="M0 0h24v24H0z"></path>
                   <path d="M7.41 8.59 12 13.17l4.59-4.58L18 10l-6 6-6-6z"></path>
                 </svg>
               </button>
 
-              <ul class="services-list" data-group-list="media">
+              <ul class="services-list" data-group-list="monitoring">
                 <li class="service">
                   <div>
-                    <div class="service-tags">
-                      <div class="service-tag">8 MS</div>
-                      <div class="service-tag">HEALTHY</div>
-                    </div>
-                    <div class="service-title">
-                      <div class="service-icon">
-                        <img src="https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/png/jellyfin.png" alt="Jellyfin">
+                    <a class="service-link" href="glances/">
+                      <div class="service-tags">
+                        <div class="service-tag">4 MS</div>
                       </div>
-                      <div class="service-name-wrap">
-                        <div class="service-name">Jellyfin</div>
-                        <div class="service-description">Media server</div>
+                      <div class="service-title">
+                        <div class="service-icon">
+                          <img src="https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/png/glances.png" alt="Glances">
+                        </div>
+                        <div class="service-name-wrap">
+                          <div class="service-name">Glances</div>
+                          <div class="service-description">Live activity monitor</div>
+                        </div>
                       </div>
-                    </div>
-                    <div class="service-container">
-                      <div class="service-block">
-                        <div class="service-block-value">13</div>
-                        <div class="service-block-label">MOVIES</div>
-                      </div>
-                      <div class="service-block">
-                        <div class="service-block-value">17</div>
-                        <div class="service-block-label">SERIES</div>
-                      </div>
-                      <div class="service-block">
-                        <div class="service-block-value">229</div>
-                        <div class="service-block-label">EPISODES</div>
-                      </div>
-                      <div class="service-block">
-                        <div class="service-block-value">0</div>
-                        <div class="service-block-label">SONGS</div>
-                      </div>
-                    </div>
-                    <div class="jellyfin-now-playing">
-                      <div class="jf-row">
-                        <div class="jf-title">Active Stream &middot; 1080p Direct Play</div>
-                        <svg class="jf-episode-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                          <path fill="none" d="M0 0h24v24H0z"></path>
-                          <path d="M9.5 7.5v9l7-4.5z"></path>
-                          <path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2m0 14.01H4V5.99h16z"></path>
-                        </svg>
-                      </div>
-                      <div class="jf-row">
-                        <div class="jf-progress" style="width: 1.03%;"></div>
-                        <svg class="jf-play-icon" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
-                          <path d="m11.596 8.697-6.363 3.692c-.54.313-1.233-.066-1.233-.697V4.308c0-.63.692-1.01 1.233-.696l6.363 3.692a.802.802 0 0 1 0 1.393"></path>
-                        </svg>
-                        <div class="jf-time">00:18<span class="jf-slash">/</span>29:56</div>
-                      </div>
-                    </div>
+                    </a>
                   </div>
                 </li>
 
-                <!-- Sub-group: Media Utilities -->
-                <div class="services-group subgroup">
-                  <button type="button" class="group-toggle" aria-expanded="true" data-group="media-utilities">
-                    <div class="service-group-icon" style="-webkit-mask-image:url('https://cdn.jsdelivr.net/npm/@mdi/svg@latest/svg/cog-outline.svg');mask-image:url('https://cdn.jsdelivr.net/npm/@mdi/svg@latest/svg/cog-outline.svg');"></div>
-                    <h2 class="service-group-name">Media Utilities</h2>
-                    <svg class="group-chevron" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                      <path fill="none" d="M0 0h24v24H0z"></path>
-                      <path d="M7.41 8.59 12 13.17l4.59-4.58L18 10l-6 6-6-6z"></path>
-                    </svg>
-                  </button>
-
-                  <ul class="services-list" data-group-list="media-utilities">
-                    <li class="service">
-                      <div>
-                        <div class="service-tags">
-                          <div class="service-tag">27 MS</div>
-                          <div class="service-tag">RUNNING</div>
+                <li class="service">
+                  <div>
+                    <a class="service-link" href="dockhand/">
+                      <div class="service-tags">
+                        <div class="service-tag">20 MS</div>
+                        <div class="service-tag">HEALTHY</div>
+                      </div>
+                      <div class="service-title">
+                        <div class="service-icon">
+                          <img src="https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/png/dockhand.png" alt="Dockhand">
                         </div>
-                        <div class="service-title">
-                          <div class="service-icon">
-                            <img src="https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/png/sonarr.png" alt="Sonarr">
-                          </div>
-                          <div class="service-name-wrap">
-                            <div class="service-name">Sonarr</div>
-                            <div class="service-description">TV automation</div>
-                          </div>
+                        <div class="service-name-wrap">
+                          <div class="service-name">Dockhand</div>
+                          <div class="service-description">Docker management</div>
                         </div>
                       </div>
-                    </li>
-
-                    <li class="service">
-                      <div>
-                        <div class="service-tags">
-                          <div class="service-tag">20 MS</div>
-                          <div class="service-tag">RUNNING</div>
+                      <div class="service-container">
+                        <div class="service-block">
+                          <div class="service-block-value" id="m-dh-running">12</div>
+                          <div class="service-block-label">RUNNING</div>
                         </div>
-                        <div class="service-title">
-                          <div class="service-icon">
-                            <img src="https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/png/radarr.png" alt="Radarr">
-                          </div>
-                          <div class="service-name-wrap">
-                            <div class="service-name">Radarr</div>
-                            <div class="service-description">Movie automation</div>
-                          </div>
+                        <div class="service-block">
+                          <div class="service-block-value" id="m-dh-total">12</div>
+                          <div class="service-block-label">TOTAL</div>
                         </div>
-                      </div>
-                    </li>
-
-                    <li class="service">
-                      <div>
-                        <div class="service-tags">
-                          <div class="service-tag">RUNNING</div>
+                        <div class="service-block">
+                          <div class="service-block-value" id="m-dh-cpu">8.8%</div>
+                          <div class="service-block-label">CPU</div>
                         </div>
-                        <div class="service-title">
-                          <div class="service-icon">
-                            <img src="https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/png/unpackerr.png" alt="Unpackerr">
-                          </div>
-                          <div class="service-name-wrap">
-                            <div class="service-name">Unpackerr</div>
-                            <div class="service-description">Unpacks RAR downloads for Sonarr/Radarr</div>
-                          </div>
+                        <div class="service-block">
+                          <div class="service-block-value" id="m-dh-mem">17.7%</div>
+                          <div class="service-block-label">MEMORY</div>
                         </div>
                       </div>
-                    </li>
-                  </ul>
-                </div>
+                    </a>
+                  </div>
+                </li>
+
+                <li class="service">
+                  <div>
+                    <a class="service-link" href="scrutiny/">
+                      <div class="service-tags">
+                        <div class="service-tag">4 MS</div>
+                        <div class="service-tag">RUNNING</div>
+                      </div>
+                      <div class="service-title">
+                        <div class="service-icon">
+                          <img src="https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/png/scrutiny.png" alt="Scrutiny">
+                        </div>
+                        <div class="service-name-wrap">
+                          <div class="service-name">Scrutiny</div>
+                          <div class="service-description">Drive health</div>
+                        </div>
+                      </div>
+                      <div class="service-container">
+                        <div class="service-block">
+                          <div class="service-block-value" id="m-sc-passed">4</div>
+                          <div class="service-block-label">PASSED</div>
+                        </div>
+                        <div class="service-block">
+                          <div class="service-block-value" id="m-sc-failed">0</div>
+                          <div class="service-block-label">FAILED</div>
+                        </div>
+                        <div class="service-block">
+                          <div class="service-block-value">0</div>
+                          <div class="service-block-label">UNKNOWN</div>
+                        </div>
+                      </div>
+                    </a>
+                  </div>
+                </li>
+
+                <li class="service">
+                  <div>
+                    <a class="service-link" href="gatus/">
+                      <div class="service-tags">
+                        <div class="service-tag">18 MS</div>
+                        <div class="service-tag">RUNNING</div>
+                      </div>
+                      <div class="service-title">
+                        <div class="service-icon">
+                          <img src="https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/png/gatus.png" alt="Gatus">
+                        </div>
+                        <div class="service-name-wrap">
+                          <div class="service-name">Gatus</div>
+                          <div class="service-description">Health status page</div>
+                        </div>
+                      </div>
+                      <div class="service-container">
+                        <div class="service-block">
+                          <div class="service-block-value" id="m-gt-up">11</div>
+                          <div class="service-block-label">SITES UP</div>
+                        </div>
+                        <div class="service-block">
+                          <div class="service-block-value" id="m-gt-down">0</div>
+                          <div class="service-block-label">SITES DOWN</div>
+                        </div>
+                        <div class="service-block">
+                          <div class="service-block-value" id="m-gt-pct">100%</div>
+                          <div class="service-block-label">UPTIME</div>
+                        </div>
+                      </div>
+                    </a>
+                  </div>
+                </li>
               </ul>
             </div>
 
-            <!-- Column 2: Torrents -->
+            <!-- Column 2: Downloads -->
             <div class="services-group">
-              <button type="button" class="group-toggle" aria-expanded="true" data-group="torrents">
+              <button type="button" class="group-toggle" aria-expanded="true" data-group="downloads">
                 <div class="service-group-icon" style="-webkit-mask-image:url('https://cdn.jsdelivr.net/npm/@mdi/svg@latest/svg/download-circle.svg');mask-image:url('https://cdn.jsdelivr.net/npm/@mdi/svg@latest/svg/download-circle.svg');"></div>
-                <h2 class="service-group-name">Torrents</h2>
+                <h2 class="service-group-name">Downloads</h2>
                 <svg class="group-chevron" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
                   <path fill="none" d="M0 0h24v24H0z"></path>
                   <path d="M7.41 8.59 12 13.17l4.59-4.58L18 10l-6 6-6-6z"></path>
                 </svg>
               </button>
 
-              <ul class="services-list" data-group-list="torrents">
+              <ul class="services-list" data-group-list="downloads">
                 <li class="service">
                   <div>
                     <div class="service-tags">
@@ -325,142 +330,137 @@
               </ul>
             </div>
 
-            <!-- Column 4: Monitoring -->
+            <!-- Column 4: Media (+ Media Utilities sub-group) -->
             <div class="services-group">
-              <button type="button" class="group-toggle" aria-expanded="true" data-group="monitoring">
-                <div class="service-group-icon" style="-webkit-mask-image:url('https://cdn.jsdelivr.net/npm/@mdi/svg@latest/svg/monitor-dashboard.svg');mask-image:url('https://cdn.jsdelivr.net/npm/@mdi/svg@latest/svg/monitor-dashboard.svg');"></div>
-                <h2 class="service-group-name">Monitoring</h2>
+              <button type="button" class="group-toggle" aria-expanded="true" data-group="media">
+                <div class="service-group-icon" style="-webkit-mask-image:url('https://cdn.jsdelivr.net/npm/@mdi/svg@latest/svg/play-box-multiple.svg');mask-image:url('https://cdn.jsdelivr.net/npm/@mdi/svg@latest/svg/play-box-multiple.svg');"></div>
+                <h2 class="service-group-name">Media</h2>
                 <svg class="group-chevron" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
                   <path fill="none" d="M0 0h24v24H0z"></path>
                   <path d="M7.41 8.59 12 13.17l4.59-4.58L18 10l-6 6-6-6z"></path>
                 </svg>
               </button>
 
-              <ul class="services-list" data-group-list="monitoring">
+              <ul class="services-list" data-group-list="media">
                 <li class="service">
                   <div>
-                    <a class="service-link" href="glances/">
-                      <div class="service-tags">
-                        <div class="service-tag">4 MS</div>
+                    <div class="service-tags">
+                      <div class="service-tag">8 MS</div>
+                      <div class="service-tag">HEALTHY</div>
+                    </div>
+                    <div class="service-title">
+                      <div class="service-icon">
+                        <img src="https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/png/jellyfin.png" alt="Jellyfin">
                       </div>
-                      <div class="service-title">
-                        <div class="service-icon">
-                          <img src="https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/png/glances.png" alt="Glances">
-                        </div>
-                        <div class="service-name-wrap">
-                          <div class="service-name">Glances</div>
-                          <div class="service-description">Live activity monitor</div>
-                        </div>
+                      <div class="service-name-wrap">
+                        <div class="service-name">Jellyfin</div>
+                        <div class="service-description">Media server</div>
                       </div>
-                    </a>
+                    </div>
+                    <div class="service-container">
+                      <div class="service-block">
+                        <div class="service-block-value">13</div>
+                        <div class="service-block-label">MOVIES</div>
+                      </div>
+                      <div class="service-block">
+                        <div class="service-block-value">17</div>
+                        <div class="service-block-label">SERIES</div>
+                      </div>
+                      <div class="service-block">
+                        <div class="service-block-value">229</div>
+                        <div class="service-block-label">EPISODES</div>
+                      </div>
+                      <div class="service-block">
+                        <div class="service-block-value">0</div>
+                        <div class="service-block-label">SONGS</div>
+                      </div>
+                    </div>
+                    <div class="jellyfin-now-playing">
+                      <div class="jf-row">
+                        <div class="jf-title">Active Stream &middot; 1080p Direct Play</div>
+                        <svg class="jf-episode-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                          <path fill="none" d="M0 0h24v24H0z"></path>
+                          <path d="M9.5 7.5v9l7-4.5z"></path>
+                          <path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2m0 14.01H4V5.99h16z"></path>
+                        </svg>
+                      </div>
+                      <div class="jf-row">
+                        <div class="jf-progress" style="width: 1.03%;"></div>
+                        <svg class="jf-play-icon" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+                          <path d="m11.596 8.697-6.363 3.692c-.54.313-1.233-.066-1.233-.697V4.308c0-.63.692-1.01 1.233-.696l6.363 3.692a.802.802 0 0 1 0 1.393"></path>
+                        </svg>
+                        <div class="jf-time">00:18<span class="jf-slash">/</span>29:56</div>
+                      </div>
+                    </div>
                   </div>
                 </li>
 
-                <li class="service">
-                  <div>
-                    <a class="service-link" href="dockhand/">
-                      <div class="service-tags">
-                        <div class="service-tag">20 MS</div>
-                        <div class="service-tag">HEALTHY</div>
-                      </div>
-                      <div class="service-title">
-                        <div class="service-icon">
-                          <img src="https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/png/dockhand.png" alt="Dockhand">
-                        </div>
-                        <div class="service-name-wrap">
-                          <div class="service-name">Dockhand</div>
-                          <div class="service-description">Docker management</div>
-                        </div>
-                      </div>
-                      <div class="service-container">
-                        <div class="service-block">
-                          <div class="service-block-value" id="m-dh-running">12</div>
-                          <div class="service-block-label">RUNNING</div>
-                        </div>
-                        <div class="service-block">
-                          <div class="service-block-value" id="m-dh-total">12</div>
-                          <div class="service-block-label">TOTAL</div>
-                        </div>
-                        <div class="service-block">
-                          <div class="service-block-value" id="m-dh-cpu">8.8%</div>
-                          <div class="service-block-label">CPU</div>
-                        </div>
-                        <div class="service-block">
-                          <div class="service-block-value" id="m-dh-mem">17.7%</div>
-                          <div class="service-block-label">MEMORY</div>
-                        </div>
-                      </div>
-                    </a>
-                  </div>
-                </li>
+                <!-- Sub-group: Media Utilities -->
+                <div class="services-group subgroup">
+                  <button type="button" class="group-toggle" aria-expanded="true" data-group="media-utilities">
+                    <div class="service-group-icon" style="-webkit-mask-image:url('https://cdn.jsdelivr.net/npm/@mdi/svg@latest/svg/cog-outline.svg');mask-image:url('https://cdn.jsdelivr.net/npm/@mdi/svg@latest/svg/cog-outline.svg');"></div>
+                    <h2 class="service-group-name">Media Utilities</h2>
+                    <svg class="group-chevron" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                      <path fill="none" d="M0 0h24v24H0z"></path>
+                      <path d="M7.41 8.59 12 13.17l4.59-4.58L18 10l-6 6-6-6z"></path>
+                    </svg>
+                  </button>
 
-                <li class="service">
-                  <div>
-                    <a class="service-link" href="scrutiny/">
-                      <div class="service-tags">
-                        <div class="service-tag">4 MS</div>
-                        <div class="service-tag">RUNNING</div>
-                      </div>
-                      <div class="service-title">
-                        <div class="service-icon">
-                          <img src="https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/png/scrutiny.png" alt="Scrutiny">
+                  <ul class="services-list" data-group-list="media-utilities">
+                    <li class="service">
+                      <div>
+                        <div class="service-tags">
+                          <div class="service-tag">27 MS</div>
+                          <div class="service-tag">RUNNING</div>
                         </div>
-                        <div class="service-name-wrap">
-                          <div class="service-name">Scrutiny</div>
-                          <div class="service-description">Drive health</div>
-                        </div>
-                      </div>
-                      <div class="service-container">
-                        <div class="service-block">
-                          <div class="service-block-value" id="m-sc-passed">4</div>
-                          <div class="service-block-label">PASSED</div>
-                        </div>
-                        <div class="service-block">
-                          <div class="service-block-value" id="m-sc-failed">0</div>
-                          <div class="service-block-label">FAILED</div>
-                        </div>
-                        <div class="service-block">
-                          <div class="service-block-value">0</div>
-                          <div class="service-block-label">UNKNOWN</div>
+                        <div class="service-title">
+                          <div class="service-icon">
+                            <img src="https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/png/sonarr.png" alt="Sonarr">
+                          </div>
+                          <div class="service-name-wrap">
+                            <div class="service-name">Sonarr</div>
+                            <div class="service-description">TV automation</div>
+                          </div>
                         </div>
                       </div>
-                    </a>
-                  </div>
-                </li>
+                    </li>
 
-                <li class="service">
-                  <div>
-                    <a class="service-link" href="gatus/">
-                      <div class="service-tags">
-                        <div class="service-tag">18 MS</div>
-                        <div class="service-tag">RUNNING</div>
-                      </div>
-                      <div class="service-title">
-                        <div class="service-icon">
-                          <img src="https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/png/gatus.png" alt="Gatus">
+                    <li class="service">
+                      <div>
+                        <div class="service-tags">
+                          <div class="service-tag">20 MS</div>
+                          <div class="service-tag">RUNNING</div>
                         </div>
-                        <div class="service-name-wrap">
-                          <div class="service-name">Gatus</div>
-                          <div class="service-description">Health status page</div>
-                        </div>
-                      </div>
-                      <div class="service-container">
-                        <div class="service-block">
-                          <div class="service-block-value" id="m-gt-up">11</div>
-                          <div class="service-block-label">SITES UP</div>
-                        </div>
-                        <div class="service-block">
-                          <div class="service-block-value" id="m-gt-down">0</div>
-                          <div class="service-block-label">SITES DOWN</div>
-                        </div>
-                        <div class="service-block">
-                          <div class="service-block-value" id="m-gt-pct">100%</div>
-                          <div class="service-block-label">UPTIME</div>
+                        <div class="service-title">
+                          <div class="service-icon">
+                            <img src="https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/png/radarr.png" alt="Radarr">
+                          </div>
+                          <div class="service-name-wrap">
+                            <div class="service-name">Radarr</div>
+                            <div class="service-description">Movie automation</div>
+                          </div>
                         </div>
                       </div>
-                    </a>
-                  </div>
-                </li>
+                    </li>
+
+                    <li class="service">
+                      <div>
+                        <div class="service-tags">
+                          <div class="service-tag">RUNNING</div>
+                        </div>
+                        <div class="service-title">
+                          <div class="service-icon">
+                            <img src="https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/png/unpackerr.png" alt="Unpackerr">
+                          </div>
+                          <div class="service-name-wrap">
+                            <div class="service-name">Unpackerr</div>
+                            <div class="service-description">Unpacks RAR downloads for Sonarr/Radarr</div>
+                          </div>
+                        </div>
+                      </div>
+                    </li>
+                  </ul>
+                </div>
               </ul>
             </div>
 
