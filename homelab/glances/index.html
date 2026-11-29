@@ -7,6 +7,44 @@
   <title>Glances</title>
 
   <link rel="icon" type="image/x-icon" href="static/favicon.ico" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+    :root,
+    [data-bs-theme="dark"] {
+      --bs-font-sans-serif: 'IBM Plex Mono', monospace;
+      --bs-font-monospace: 'IBM Plex Mono', monospace;
+      --bs-body-font-family: 'IBM Plex Mono', monospace;
+      --bs-body-font-weight: 400;
+    }
+
+    html,
+    html body {
+      font-family: 'IBM Plex Mono', monospace !important;
+      font-weight: 400;
+      font-synthesis-weight: none;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    html body .title,
+    html body .highlight,
+    html body .max,
+    html body .careful,
+    html body .careful_log,
+    html body .warning,
+    html body .nice,
+    html body .warning_log,
+    html body .critical,
+    html body .critical_log,
+    html body .ok_log,
+    html body .error,
+    html body th,
+    html body strong,
+    html body b {
+      font-weight: 500 !important;
+    }
+  </style>
   <script>
     window.__GLANCES__ = {
       'refresh-time': '60'

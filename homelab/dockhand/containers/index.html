@@ -425,6 +425,18 @@
 			.draggable-grid {
 				pointer-events: auto !important;
 				cursor: pointer !important;
+				height: auto !important;
+				min-height: 0 !important;
+			}
+			.draggable-grid .grid-item {
+				position: relative !important;
+				top: auto !important;
+				left: auto !important;
+				height: auto !important;
+			}
+			.draggable-grid .grid-item-content,
+			.draggable-grid .grid-item-content > div {
+				height: auto !important;
 			}
 			.draggable-grid * {
 				pointer-events: none !important;

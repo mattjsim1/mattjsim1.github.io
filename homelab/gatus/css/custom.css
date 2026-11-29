@@ -1,0 +1,5 @@
+/* Hide top-right refresh button and bottom-left refresh interval + dark/light toggle */
+button[title="Refresh data"],
+#settings {
+  display: none !important;
+}

@@ -26,6 +26,86 @@
                     });
                 }
 
+                function normalizeTempHistories(tempMap) {
+                    if (!tempMap || typeof tempMap !== 'object') return;
+                    var keys = Object.keys(tempMap);
+                    if (!keys.length) return;
+                    var tsSet = {};
+                    var parsed = {};
+                    keys.forEach(function (k) {
+                        var arr = Array.isArray(tempMap[k]) ? tempMap[k] : [];
+                        var pts = [];
+                        arr.forEach(function (item) {
+                            if (!item || !item.date) return;
+                            var ms = Date.parse(item.date);
+                            if (!isFinite(ms)) return;
+                            var val = typeof item.temp === 'number' && isFinite(item.temp) ? item.temp : null;
+                            pts.push({ ms: ms, date: item.date, temp: val });
+                            tsSet[ms] = item.date;
+                        });
+                        pts.sort(function (a, b) { return a.ms - b.ms; });
+                        parsed[k] = pts;
+                    });
+                    var allMs = Object.keys(tsSet).map(Number).sort(function (a, b) { return a - b; });
+                    if (!allMs.length) return;
+                    keys.forEach(function (k) {
+                        var pts = parsed[k];
+                        if (!pts.length) return;
+                        var firstMs = pts[0].ms;
+                        var lastMs = pts[pts.length - 1].ms;
+                        var byMs = {};
+                        pts.forEach(function (p) { byMs[p.ms] = p.temp; });
+                        var out = [];
+                        var pIdx = 0;
+                        for (var i = 0; i < allMs.length; i++) {
+                            var t = allMs[i];
+                            var iso = tsSet[t];
+                            if (t < firstMs || t > lastMs) {
+                                out.push({ date: iso, temp: null });
+                                continue;
+                            }
+                            if (t in byMs) {
+                                out.push({ date: iso, temp: byMs[t] });
+                                continue;
+                            }
+                            while (pIdx + 1 < pts.length && pts[pIdx + 1].ms < t) {
+                                pIdx++;
+                            }
+                            var prev = pts[pIdx];
+                            var next = pts[pIdx + 1];
+                            if (!next || prev.temp === null || next.temp === null || next.ms === prev.ms) {
+                                out.push({ date: iso, temp: prev ? prev.temp : null });
+                            } else {
+                                var interp = prev.temp + ((next.temp - prev.temp) * (t - prev.ms)) / (next.ms - prev.ms);
+                                out.push({ date: iso, temp: Math.round(interp) });
+                            }
+                        }
+                        tempMap[k] = out;
+                    });
+                }
+
+                function normalizeSnapshot(data) {
+                    if (!data || typeof data !== 'object') return data;
+                    if (data.temp && data.temp.data && data.temp.data.temp_history) {
+                        normalizeTempHistories(data.temp.data.temp_history);
+                    }
+                    var summaryMap = data.summary && data.summary.data && data.summary.data.summary;
+                    if (summaryMap && typeof summaryMap === 'object') {
+                        var combined = {};
+                        Object.keys(summaryMap).forEach(function (uuid) {
+                            var entry = summaryMap[uuid];
+                            if (entry && Array.isArray(entry.temp_history)) {
+                                combined[uuid] = entry.temp_history;
+                            }
+                        });
+                        normalizeTempHistories(combined);
+                        Object.keys(combined).forEach(function (uuid) {
+                            summaryMap[uuid].temp_history = combined[uuid];
+                        });
+                    }
+                    return data;
+                }
+
                 function getSnapshot() {
                     if (!snapPromise) {
                         snapPromise = fetchLiveWithTimeout(liveUrl, 3500)
@@ -37,10 +117,12 @@
                                 if (!data || typeof data !== 'object' || !data.summary) {
                                     throw new Error('Invalid live payload');
                                 }
-                                return data;
+                                return normalizeSnapshot(data);
                             })
                             .catch(function () {
-                                return origFetch(snapUrl, { cache: 'no-store' }).then(function (r) { return r.json(); });
+                                return origFetch(snapUrl, { cache: 'no-store' })
+                                    .then(function (r) { return r.json(); })
+                                    .then(normalizeSnapshot);
                             });
                     }
                     return snapPromise;

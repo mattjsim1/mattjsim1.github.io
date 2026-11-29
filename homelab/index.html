@@ -21,8 +21,8 @@
   <link rel="apple-touch-icon" href="../apple-touch-icon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:ital,wght@0,200;1,200&family=IBM+Plex+Sans:wght@200;300;400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="homelab.css?v=2">
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@200;400&family=IBM+Plex+Sans:wght@200;300;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="homelab.css?v=13">
 </head>
 <body>
   <div id="welcome-greeting">
@@ -46,16 +46,14 @@
                 <li class="service">
                   <div>
                     <a class="service-link" href="glances/">
-                      <div class="service-tags">
-                        <div class="service-tag">4 MS</div>
-                      </div>
-                      <div class="service-title">
+                      <span class="service-status-dot" aria-label="Online"></span>
+<div class="service-title">
                         <div class="service-icon">
                           <img src="https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/png/glances.png" alt="Glances">
                         </div>
                         <div class="service-name-wrap">
-                          <div class="service-name">Glances</div>
-                          <div class="service-description">Live activity monitor</div>
+                          <div class="service-name">System Activity Monitor</div>
+                          <div class="service-description">Glances</div>
                         </div>
                         <svg class="service-open-icon" viewBox="0 -960 960 960" width="15" height="15" fill="currentColor" aria-hidden="true">
                           <path d="M212.31-140Q182-140 161-161q-21-21-21-51.31v-535.38Q140-778 161-799q21-21 51.31-21h255.38v60H212.31q-4.62 0-8.46 3.85-3.85 3.84-3.85 8.46v535.38q0 4.62 3.85 8.46 3.84 3.85 8.46 3.85h535.38q4.62 0 8.46-3.85 3.85-3.84 3.85-8.46v-255.38h60v255.38Q820-182 799-161q-21 21-51.31 21H212.31Zm175.69-205.54-42.46-42.46L717.54-760H560v-60h260v260h-60v-157.54L388-345.54Z"></path>
@@ -68,17 +66,14 @@
                 <li class="service">
                   <div>
                     <a class="service-link" href="dockhand/">
-                      <div class="service-tags">
-                        <div class="service-tag">20 MS</div>
-                        <div class="service-tag">HEALTHY</div>
-                      </div>
-                      <div class="service-title">
+                      <span class="service-status-dot" aria-label="Online"></span>
+<div class="service-title">
                         <div class="service-icon">
                           <img src="https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/png/dockhand.png" alt="Dockhand">
                         </div>
                         <div class="service-name-wrap">
-                          <div class="service-name">Dockhand</div>
-                          <div class="service-description">Docker management</div>
+                          <div class="service-name">Docker Management</div>
+                          <div class="service-description">Dockhand</div>
                         </div>
                         <svg class="service-open-icon" viewBox="0 -960 960 960" width="15" height="15" fill="currentColor" aria-hidden="true">
                           <path d="M212.31-140Q182-140 161-161q-21-21-21-51.31v-535.38Q140-778 161-799q21-21 51.31-21h255.38v60H212.31q-4.62 0-8.46 3.85-3.85 3.84-3.85 8.46v535.38q0 4.62 3.85 8.46 3.84 3.85 8.46 3.85h535.38q4.62 0 8.46-3.85 3.85-3.84 3.85-8.46v-255.38h60v255.38Q820-182 799-161q-21 21-51.31 21H212.31Zm175.69-205.54-42.46-42.46L717.54-760H560v-60h260v260h-60v-157.54L388-345.54Z"></path>
@@ -109,17 +104,14 @@
                 <li class="service">
                   <div>
                     <a class="service-link" href="scrutiny/">
-                      <div class="service-tags">
-                        <div class="service-tag">4 MS</div>
-                        <div class="service-tag">RUNNING</div>
-                      </div>
-                      <div class="service-title">
+                      <span class="service-status-dot" aria-label="Online"></span>
+<div class="service-title">
                         <div class="service-icon">
                           <img src="https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/png/scrutiny.png" alt="Scrutiny">
                         </div>
                         <div class="service-name-wrap">
-                          <div class="service-name">Scrutiny</div>
-                          <div class="service-description">Drive health</div>
+                          <div class="service-name">Disk Health</div>
+                          <div class="service-description">Scrutiny</div>
                         </div>
                         <svg class="service-open-icon" viewBox="0 -960 960 960" width="15" height="15" fill="currentColor" aria-hidden="true">
                           <path d="M212.31-140Q182-140 161-161q-21-21-21-51.31v-535.38Q140-778 161-799q21-21 51.31-21h255.38v60H212.31q-4.62 0-8.46 3.85-3.85 3.84-3.85 8.46v535.38q0 4.62 3.85 8.46 3.84 3.85 8.46 3.85h535.38q4.62 0 8.46-3.85 3.85-3.84 3.85-8.46v-255.38h60v255.38Q820-182 799-161q-21 21-51.31 21H212.31Zm175.69-205.54-42.46-42.46L717.54-760H560v-60h260v260h-60v-157.54L388-345.54Z"></path>
@@ -146,17 +138,14 @@
                 <li class="service">
                   <div>
                     <a class="service-link" href="gatus/">
-                      <div class="service-tags">
-                        <div class="service-tag">18 MS</div>
-                        <div class="service-tag">RUNNING</div>
-                      </div>
-                      <div class="service-title">
+                      <span class="service-status-dot" aria-label="Online"></span>
+<div class="service-title">
                         <div class="service-icon">
                           <img src="https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/png/gatus.png" alt="Gatus">
                         </div>
                         <div class="service-name-wrap">
-                          <div class="service-name">Gatus</div>
-                          <div class="service-description">Health status page</div>
+                          <div class="service-name">Internal Site Monitor</div>
+                          <div class="service-description">Gatus</div>
                         </div>
                         <svg class="service-open-icon" viewBox="0 -960 960 960" width="15" height="15" fill="currentColor" aria-hidden="true">
                           <path d="M212.31-140Q182-140 161-161q-21-21-21-51.31v-535.38Q140-778 161-799q21-21 51.31-21h255.38v60H212.31q-4.62 0-8.46 3.85-3.85 3.84-3.85 8.46v535.38q0 4.62 3.85 8.46 3.84 3.85 8.46 3.85h535.38q4.62 0 8.46-3.85 3.85-3.84 3.85-8.46v-255.38h60v255.38Q820-182 799-161q-21 21-51.31 21H212.31Zm175.69-205.54-42.46-42.46L717.54-760H560v-60h260v260h-60v-157.54L388-345.54Z"></path>
@@ -189,16 +178,14 @@
               <ul class="services-list" data-group-list="downloads">
                 <li class="service">
                   <div>
-                    <div class="service-tags">
-                      <div class="service-tag">5 MS</div>
-                    </div>
-                    <div class="service-title">
+                    <span class="service-status-dot" aria-label="Online"></span>
+<div class="service-title">
                       <div class="service-icon">
                         <img src="https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/png/qbittorrent.png" alt="qBittorrent">
                       </div>
                       <div class="service-name-wrap">
-                        <div class="service-name">qBittorrent</div>
-                        <div class="service-description">Torrent client</div>
+                        <div class="service-name">Download Client</div>
+                        <div class="service-description">qBittorrent</div>
                       </div>
                     </div>
                     <div class="service-container">
@@ -224,17 +211,14 @@
 
                 <li class="service">
                   <div>
-                    <div class="service-tags">
-                      <div class="service-tag">17 MS</div>
-                      <div class="service-tag">RUNNING</div>
-                    </div>
-                    <div class="service-title">
+                    <span class="service-status-dot" aria-label="Online"></span>
+<div class="service-title">
                       <div class="service-icon">
                         <img src="https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/png/prowlarr.png" alt="Prowlarr">
                       </div>
                       <div class="service-name-wrap">
-                        <div class="service-name">Prowlarr</div>
-                        <div class="service-description">Indexer manager</div>
+                        <div class="service-name">Index Manager</div>
+                        <div class="service-description">Prowlarr</div>
                       </div>
                     </div>
                   </div>
@@ -249,17 +233,14 @@
               <ul class="services-list" data-group-list="utilities">
                 <li class="service">
                   <div>
-                    <div class="service-tags">
-                      <div class="service-tag">24 MS</div>
-                      <div class="service-tag">HEALTHY</div>
-                    </div>
-                    <div class="service-title">
+                    <span class="service-status-dot" aria-label="Online"></span>
+<div class="service-title">
                       <div class="service-icon">
                         <img src="https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/png/pi-hole.png" alt="Pi-hole">
                       </div>
                       <div class="service-name-wrap">
-                        <div class="service-name">Pi-hole</div>
-                        <div class="service-description">DNS ad blocker</div>
+                        <div class="service-name">Local DNS</div>
+                        <div class="service-description">Pi-hole</div>
                       </div>
                     </div>
                     <div class="service-container">
@@ -281,13 +262,14 @@
 
                 <li class="service">
                   <div>
+                    <span class="service-status-dot" aria-label="Online"></span>
                     <div class="service-title">
                       <div class="service-icon">
                         <img src="https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/png/sunshine.png" alt="Sunshine">
                       </div>
                       <div class="service-name-wrap">
-                        <div class="service-name">Sunshine</div>
-                        <div class="service-description">Desktop streaming host</div>
+                        <div class="service-name">Remote Desktop</div>
+                        <div class="service-description">Sunshine</div>
                       </div>
                     </div>
                   </div>
@@ -295,18 +277,19 @@
 
                 <li class="service">
                   <div>
+                    <span class="service-status-dot" aria-label="Online"></span>
                     <div class="service-title">
                       <div class="service-icon">
                         <img src="https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/png/tailscale-light.png" alt="Tailscale">
                       </div>
                       <div class="service-name-wrap">
-                        <div class="service-name">Tailscale</div>
-                        <div class="service-description">VPN / remote access</div>
+                        <div class="service-name">VPN</div>
+                        <div class="service-description">Tailscale</div>
                       </div>
                     </div>
                     <div class="service-container">
                       <div class="service-block">
-                        <div class="service-block-value">100.x.x.x</div>
+                        <div class="service-block-value">100.X.X.X</div>
                         <div class="service-block-label">ADDRESS</div>
                       </div>
                       <div class="service-block">
@@ -330,17 +313,14 @@
               <ul class="services-list" data-group-list="media">
                 <li class="service">
                   <div>
-                    <div class="service-tags">
-                      <div class="service-tag">8 MS</div>
-                      <div class="service-tag">HEALTHY</div>
-                    </div>
-                    <div class="service-title">
+                    <span class="service-status-dot" aria-label="Online"></span>
+<div class="service-title">
                       <div class="service-icon">
                         <img src="https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/png/jellyfin.png" alt="Jellyfin">
                       </div>
                       <div class="service-name-wrap">
-                        <div class="service-name">Jellyfin</div>
-                        <div class="service-description">Media server</div>
+                        <div class="service-name">Media Server</div>
+                        <div class="service-description">Jellyfin</div>
                       </div>
                     </div>
                     <div class="service-container">
@@ -361,44 +341,24 @@
                         <div class="service-block-label">SONGS</div>
                       </div>
                     </div>
-                    <div class="jellyfin-now-playing">
-                      <div class="jf-row">
-                        <div class="jf-title">Active Stream &middot; 1080p Direct Play</div>
-                        <svg class="jf-episode-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                          <path fill="none" d="M0 0h24v24H0z"></path>
-                          <path d="M9.5 7.5v9l7-4.5z"></path>
-                          <path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2m0 14.01H4V5.99h16z"></path>
-                        </svg>
-                      </div>
-                      <div class="jf-row">
-                        <div class="jf-progress" style="width: 1.03%;"></div>
-                        <svg class="jf-play-icon" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
-                          <path d="m11.596 8.697-6.363 3.692c-.54.313-1.233-.066-1.233-.697V4.308c0-.63.692-1.01 1.233-.696l6.363 3.692a.802.802 0 0 1 0 1.393"></path>
-                        </svg>
-                        <div class="jf-time">00:18<span class="jf-slash">/</span>29:56</div>
-                      </div>
-                    </div>
                   </div>
                 </li>
 
                 <!-- Sub-group: Media Utilities -->
                 <div class="services-group subgroup">
-                  <h2 class="service-group-name">media utilities/</h2>
+                  <h2 class="service-group-name">media-utilities/</h2>
 
                   <ul class="services-list" data-group-list="media-utilities">
                     <li class="service">
                       <div>
-                        <div class="service-tags">
-                          <div class="service-tag">27 MS</div>
-                          <div class="service-tag">RUNNING</div>
-                        </div>
-                        <div class="service-title">
+                        <span class="service-status-dot" aria-label="Online"></span>
+<div class="service-title">
                           <div class="service-icon">
                             <img src="https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/png/sonarr.png" alt="Sonarr">
                           </div>
                           <div class="service-name-wrap">
-                            <div class="service-name">Sonarr</div>
-                            <div class="service-description">TV automation</div>
+                            <div class="service-name">TV Metadata</div>
+                            <div class="service-description">Sonarr</div>
                           </div>
                         </div>
                       </div>
@@ -406,17 +366,14 @@
 
                     <li class="service">
                       <div>
-                        <div class="service-tags">
-                          <div class="service-tag">20 MS</div>
-                          <div class="service-tag">RUNNING</div>
-                        </div>
-                        <div class="service-title">
+                        <span class="service-status-dot" aria-label="Online"></span>
+<div class="service-title">
                           <div class="service-icon">
                             <img src="https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/png/radarr.png" alt="Radarr">
                           </div>
                           <div class="service-name-wrap">
-                            <div class="service-name">Radarr</div>
-                            <div class="service-description">Movie automation</div>
+                            <div class="service-name">Movie Metadata</div>
+                            <div class="service-description">Radarr</div>
                           </div>
                         </div>
                       </div>
@@ -424,16 +381,14 @@
 
                     <li class="service">
                       <div>
-                        <div class="service-tags">
-                          <div class="service-tag">RUNNING</div>
-                        </div>
-                        <div class="service-title">
+                        <span class="service-status-dot" aria-label="Online"></span>
+<div class="service-title">
                           <div class="service-icon">
                             <img src="https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/png/unpackerr.png" alt="Unpackerr">
                           </div>
                           <div class="service-name-wrap">
-                            <div class="service-name">Unpackerr</div>
-                            <div class="service-description">Unpacks RAR downloads for Sonarr/Radarr</div>
+                            <div class="service-name">RAR Manager</div>
+                            <div class="service-description">Unpackerr</div>
                           </div>
                         </div>
                       </div>
@@ -450,29 +405,13 @@
               <span class="telemetry-dot"></span>
               <span id="telemetry-status-text">Loading telemetry…</span>
             </div>
-            <div id="style">
-              <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Toggle theme">
-                <svg class="theme-icon" viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true">
-                  <path fill="none" d="M0 0h24v24H0z"></path>
-                  <path d="M12 7c-2.76 0-5 2.24-5 5s2.24 5 5 5 5-2.24 5-5-2.24-5-5-5M2 13h2c.55 0 1-.45 1-1s-.45-1-1-1H2c-.55 0-1 .45-1 1s.45 1 1 1m18 0h2c.55 0 1-.45 1-1s-.45-1-1-1h-2c-.55 0-1 .45-1 1s.45 1 1 1M11 2v2c0 .55.45 1 1 1s1-.45 1-1V2c0-.55-.45-1-1-1s-1 .45-1 1m0 18v2c0 .55.45 1 1 1s1-.45 1-1v-2c0-.55-.45-1-1-1s-1 .45-1 1M5.99 4.58a.996.996 0 0 0-1.41 0 .996.996 0 0 0 0 1.41l1.06 1.06c.39.39 1.03.39 1.41 0s.39-1.03 0-1.41zm12.37 12.37a.996.996 0 0 0-1.41 0 .996.996 0 0 0 0 1.41l1.06 1.06c.39.39 1.03.39 1.41 0a.996.996 0 0 0 0-1.41zm1.06-10.96a.996.996 0 0 0 0-1.41.996.996 0 0 0-1.41 0l-1.06 1.06c-.39.39-.39 1.03 0 1.41s1.03.39 1.41 0zM7.05 18.36a.996.996 0 0 0 0-1.41.996.996 0 0 0-1.41 0l-1.06 1.06c-.39.39-.39 1.03 0 1.41s1.03.39 1.41 0z"></path>
-                </svg>
-                <svg class="theme-switch" viewBox="0 0 24 24" width="32" height="32" fill="currentColor" aria-hidden="true">
-                  <path fill="none" d="M0 0h24v24H0z"></path>
-                  <path d="M17 7H7c-2.76 0-5 2.24-5 5s2.24 5 5 5h10c2.76 0 5-2.24 5-5s-2.24-5-5-5m0 8c-1.66 0-3-1.34-3-3s1.34-3 3-3 3 1.34 3 3-1.34 3-3 3"></path>
-                </svg>
-                <svg class="theme-icon" viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true">
-                  <path fill="none" d="M0 0h24v24H0z"></path>
-                  <path d="M12 3a9 9 0 1 0 9 9c0-.46-.04-.92-.1-1.36a5.39 5.39 0 0 1-4.4 2.26 5.403 5.403 0 0 1-3.14-9.8c-.44-.06-.9-.1-1.36-.1"></path>
-                </svg>
-              </button>
-            </div>
           </footer>
         </div>
       </div>
     </div>
   </div>
 
-  <script src="starfield.js"></script>
-  <script src="homelab.js"></script>
+  <script src="starfield.js?v=3"></script>
+  <script src="homelab.js?v=2"></script>
 </body>
 </html>

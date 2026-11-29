@@ -40,12 +40,11 @@
     if (!iso) return "";
     const d = new Date(iso);
     if (Number.isNaN(d.getTime())) return "";
-    return d.toLocaleString("en-US", {
-      month: "short",
-      day: "numeric",
+    return d.toLocaleTimeString("en-US", {
       hour: "numeric",
       minute: "2-digit",
-    });
+      hour12: true,
+    }).toLowerCase();
   }
 
   function updateStatusFooter(source, sampledAt) {
@@ -61,14 +60,16 @@
         dotEl.classList.add("is-live");
       }
       textEl.textContent = formatted
-        ? `Live telemetry · Updated ${formatted} - fetched apx. once per hour`
-        : "Live telemetry - fetched apx. once per hour";
+        ? `Live - refreshed every hour. Last update: ${formatted}`
+        : "Live - refreshed every hour.";
     } else {
       if (dotEl) {
         dotEl.classList.remove("is-live");
         dotEl.classList.add("is-static");
       }
-      textEl.textContent = formatted ? `Static snapshot · ${formatted}` : "Static snapshot";
+      textEl.textContent = formatted
+        ? `Static snapshot - Last update: ${formatted}`
+        : "Static snapshot";
     }
     if (statusEl && sampledAt) {
       statusEl.title = `Sampled at ${sampledAt}`;

@@ -1,15 +1,11 @@
-// Animated starfield background ported from Homepage custom.js.
-// Supports NOAA solar-elevation nebula glow with interactive Auto / Day / Night modes.
+// Animated starfield background ported from Homepage custom.js (night sky only).
 (() => {
   "use strict";
 
-  const LAT = 43.0;
-  const LON = -85.7;
   const STARS = 400;
   const SPEED = 3;
   const SHOOTING_STARS = true;
   const TWINKLE = true;
-  const FADE_MINUTES = 45;
   const SHOW_FPS = true;
   const COMET_EVERY = 45;
   const CLICK_COMETS = false;
@@ -41,71 +37,6 @@
     seed();
   });
 
-  // NOAA sunrise/sunset approximation
-  function sunTimes(date) {
-    const rad = Math.PI / 180;
-    const start = Date.UTC(date.getUTCFullYear(), 0, 0);
-    const day = Math.floor((date - start) / 864e5);
-    const g = ((2 * Math.PI) / 365) * (day - 1);
-    const eqt =
-      229.18 *
-      (0.000075 +
-        0.001868 * Math.cos(g) -
-        0.032077 * Math.sin(g) -
-        0.014615 * Math.cos(2 * g) -
-        0.040849 * Math.sin(2 * g));
-    const decl =
-      0.006918 -
-      0.399912 * Math.cos(g) +
-      0.070257 * Math.sin(g) -
-      0.006758 * Math.cos(2 * g) +
-      0.000907 * Math.sin(2 * g) -
-      0.002697 * Math.cos(3 * g) +
-      0.00148 * Math.sin(3 * g);
-    const cosHa =
-      Math.cos(90.833 * rad) / (Math.cos(LAT * rad) * Math.cos(decl)) -
-      Math.tan(LAT * rad) * Math.tan(decl);
-    if (cosHa > 1) return null;
-    if (cosHa < -1) return { always: true };
-    const ha = Math.acos(cosHa) / rad;
-    const midnight = Date.UTC(
-      date.getUTCFullYear(),
-      date.getUTCMonth(),
-      date.getUTCDate()
-    );
-    const rise = midnight + (720 - 4 * (LON + ha) - eqt) * 6e4;
-    const set = midnight + (720 - 4 * (LON - ha) - eqt) * 6e4;
-    return { rise, set };
-  }
-
-  function dayLevel(now) {
-    const local = new Date(now);
-    const noonUtc = new Date(
-      Date.UTC(local.getFullYear(), local.getMonth(), local.getDate(), 12)
-    );
-    const t = sunTimes(noonUtc);
-    if (!t) return 0;
-    if (t.always) return 1;
-    const f = FADE_MINUTES * 6e4;
-    if (now < t.rise - f / 2 || now > t.set + f / 2) return 0;
-    if (now < t.rise + f / 2) return (now - (t.rise - f / 2)) / f;
-    if (now > t.set - f / 2) return 1 - (now - (t.set - f / 2)) / f;
-    return 1;
-  }
-
-  let skyMode = "auto";
-  let autoNebula = dayLevel(Date.now());
-  let targetNebula = autoNebula;
-  let nebula = autoNebula;
-
-  function syncTargetNebula() {
-    autoNebula = dayLevel(Date.now());
-    if (skyMode === "day") targetNebula = 1;
-    else if (skyMode === "night") targetNebula = 0;
-    else targetNebula = autoNebula;
-  }
-  setInterval(syncTargetNebula, 60 * 1000);
-
   const tints = ["#ffffff", "#daefff", "#c8e8ff", "#72b4f5", "#ffe9c4"];
   let stars = [];
   let shots = [];
@@ -124,21 +55,6 @@
     }
   }
   seed();
-
-  function drawNebula(a) {
-    if (a <= 0.005) return;
-    let g = ctx.createRadialGradient(W * 0.72, H * 0.3, 0, W * 0.72, H * 0.3, W * 0.45);
-    g.addColorStop(0, `rgba(53,110,191,${0.24 * a})`);
-    g.addColorStop(1, "rgba(53,110,191,0)");
-    ctx.fillStyle = g;
-    ctx.fillRect(0, 0, W, H);
-
-    g = ctx.createRadialGradient(W * 0.2, H * 0.85, 0, W * 0.2, H * 0.85, W * 0.35);
-    g.addColorStop(0, `rgba(114,80,200,${0.16 * a})`);
-    g.addColorStop(1, "rgba(114,80,200,0)");
-    ctx.fillStyle = g;
-    ctx.fillRect(0, 0, W, H);
-  }
 
   let comets = [];
   let sparks = [];
@@ -271,7 +187,7 @@
     fpsEl.setAttribute("aria-hidden", "true");
     fpsEl.style.cssText =
       "position:fixed;left:10px;bottom:8px;z-index:50;pointer-events:none;" +
-      "font:11px/1.4 ui-monospace,Consolas,monospace;color:rgba(200,232,255,0.22);";
+      "font:11px/1.4 'IBM Plex Sans',system-ui,-apple-system,sans-serif;color:rgba(200,232,255,0.22);";
     document.body.appendChild(fpsEl);
   }
 
@@ -294,12 +210,10 @@
     }
 
     const k = dt * 60;
-    nebula += (targetNebula - nebula) * Math.min(1, dt * 4);
 
     ctx.globalAlpha = 1;
     ctx.fillStyle = "#05070d";
     ctx.fillRect(0, 0, W, H);
-    drawNebula(nebula);
 
     for (const s of stars) {
       const a = TWINKLE ? 0.55 + 0.45 * Math.sin(t * s.ps + s.p) : 1;
@@ -349,15 +263,6 @@
   requestAnimationFrame(frame);
 
   window.HomelabStarfield = {
-    setSkyMode(mode) {
-      if (mode === "auto" || mode === "day" || mode === "night") {
-        skyMode = mode;
-        syncTargetNebula();
-      }
-    },
-    getSkyMode() {
-      return skyMode;
-    },
     launchComet,
   };
 })();
