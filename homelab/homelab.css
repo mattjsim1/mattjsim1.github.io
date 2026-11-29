@@ -50,6 +50,7 @@ button {
 
 .greeting-prompt,
 .greeting-text {
+  font-family: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Consolas, monospace;
   white-space: nowrap;
   line-height: 1.2;
   color: #ffffff;
