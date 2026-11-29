@@ -1,3 +1,3 @@
-# https://www.mjsimone.com.com
+**https://www.mjsimone.com**
 
-Matt Simone portfolio website.
+Matt Simone portfolio website
