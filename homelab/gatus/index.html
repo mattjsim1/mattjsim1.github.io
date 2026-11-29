@@ -20,6 +20,23 @@
       if (timer !== null) clearTimeout(timer);
     });
   }
+  function filterGatusData(data) {
+    if (!data || typeof data !== 'object') return data;
+    var excludedKeys = { 'external_mjsimone-com': true };
+    if (Array.isArray(data.endpoints)) {
+      data.endpoints = data.endpoints.filter(function (e) {
+        if (!e || typeof e !== 'object') return false;
+        var isMjs = e.key === 'external_mjsimone-com' || (e.name && e.name.toLowerCase() === 'mjsimone.com');
+        if (isMjs && e.key) excludedKeys[e.key] = true;
+        return !isMjs;
+      });
+    }
+    Object.keys(excludedKeys).forEach(function (k) {
+      if (data.endpointStatuses && typeof data.endpointStatuses === 'object') delete data.endpointStatuses[k];
+      if (data.responseHistory && typeof data.responseHistory === 'object') delete data.responseHistory[k];
+    });
+    return data;
+  }
   function loadSnap() {
     if (!snapPromise) {
       snapPromise = fetchLiveWithTimeout(liveUrl, 3500)
@@ -31,13 +48,13 @@
           if (!data || typeof data !== 'object' || !Array.isArray(data.endpoints)) {
             throw new Error('Invalid live payload');
           }
-          return data;
+          return filterGatusData(data);
         })
         .catch(function () {
           return origFetch(snapUrl).then(function (r) {
             if (!r.ok) throw new Error('Snapshot HTTP ' + r.status);
             return r.json();
-          });
+          }).then(filterGatusData);
         });
     }
     return snapPromise;
