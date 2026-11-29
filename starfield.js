@@ -13,9 +13,6 @@
   const SPEED = 3;
   const TINTS = ["#ffffff", "#daefff", "#c8e8ff", "#72b4f5", "#ffe9c4"];
   const DPR = Math.min(window.devicePixelRatio || 1, 2);
-  const reducedMotion =
-    typeof window.matchMedia === "function" &&
-    window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   let W = 0;
   let H = 0;
@@ -37,34 +34,17 @@
     }
   }
 
-  function drawStatic() {
-    ctx.globalAlpha = 1;
-    ctx.fillStyle = "#000000";
-    ctx.fillRect(0, 0, W, H);
-    for (const s of stars) {
-      ctx.globalAlpha = 0.35 + s.z * 0.65;
-      ctx.fillStyle = s.c;
-      ctx.beginPath();
-      ctx.arc(s.x, s.y, 0.3 + s.z * 1.3, 0, 6.28);
-      ctx.fill();
-    }
-    ctx.globalAlpha = 1;
-  }
-
   function resize() {
     W = Math.max(1, window.innerWidth);
     H = Math.max(1, window.innerHeight);
-    canvas.width = W * DPR;
-    canvas.height = H * DPR;
+    canvas.width = Math.round(W * DPR);
+    canvas.height = Math.round(H * DPR);
     ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
     seed();
-    if (reducedMotion) drawStatic();
   }
 
   resize();
   window.addEventListener("resize", resize);
-
-  if (reducedMotion) return;
 
   let last = 0;
   let t = 0;
