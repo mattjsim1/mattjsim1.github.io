@@ -449,9 +449,25 @@
 				text-decoration: none !important;
 			}
 		</style>
+		<title>Dockhand.</title>
+		<link rel="preconnect" href="https://fonts.googleapis.com" />
+		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+		<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@200&family=IBM+Plex+Sans:wght@400&display=swap" rel="stylesheet" />
+		<link rel="stylesheet" href="../subpage-header.css?v=2" />
+		<script src="../subpage-header.js?v=2" defer></script>
 		
 	</head>
 	<body data-sveltekit-preload-data="hover">
+		<header id="homelab-subpage-header" data-title="Dockhand.">
+			<canvas class="hl-sub-stars" aria-hidden="true"></canvas>
+			<a class="hl-sub-back" href="../">&lt;- back</a>
+			<div class="hl-sub-greeting">
+				<span class="hl-sub-prompt">matt@basement-server C:\&gt;</span>
+				<span class="hl-sub-center">
+					<span class="hl-sub-title">Dockhand.</span><span class="hl-sub-cursor" aria-hidden="true"></span>
+				</span>
+			</div>
+		</header>
 		<!-- Shown while the bundle downloads; the root layout removes it once mounted. -->
 		<div id="app-boot" role="status" aria-label="Loading"><img src="/homelab/dockhand/logo.svg" alt="" /><div></div></div>
 		<div style="display: contents">

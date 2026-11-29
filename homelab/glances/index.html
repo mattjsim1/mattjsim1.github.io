@@ -4,12 +4,14 @@
 <head>
   <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Glances</title>
+  <title>Glances.</title>
 
   <link rel="icon" type="image/x-icon" href="static/favicon.ico" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@200;400;500&family=IBM+Plex+Sans:wght@400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../subpage-header.css?v=2" />
+  <script src="../subpage-header.js?v=2" defer></script>
   <style>
     :root,
     [data-bs-theme="dark"] {
@@ -133,6 +135,16 @@
 </head>
 
 <body>
+  <header id="homelab-subpage-header" data-title="Glances.">
+    <canvas class="hl-sub-stars" aria-hidden="true"></canvas>
+    <a class="hl-sub-back" href="../">&lt;- back</a>
+    <div class="hl-sub-greeting">
+      <span class="hl-sub-prompt">matt@basement-server C:\&gt;</span>
+      <span class="hl-sub-center">
+        <span class="hl-sub-title">Glances.</span><span class="hl-sub-cursor" aria-hidden="true"></span>
+      </span>
+    </div>
+  </header>
   <div id="app"></div>
 </body>
 
