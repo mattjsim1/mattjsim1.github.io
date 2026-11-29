@@ -5,17 +5,6 @@
   const STATIC_SNAPSHOT_URL = "data/snapshot.json";
   const LIVE_TIMEOUT_MS = 3500;
 
-  document.querySelectorAll(".group-toggle").forEach((btn) => {
-    btn.addEventListener("click", () => {
-      const group = btn.dataset.group;
-      const list = document.querySelector(`[data-group-list="${group}"]`);
-      if (!list) return;
-      const expanded = btn.getAttribute("aria-expanded") === "true";
-      btn.setAttribute("aria-expanded", String(!expanded));
-      list.classList.toggle("is-collapsed", expanded);
-    });
-  });
-
   async function fetchWithTimeout(url, ms, opts = {}) {
     const controller = typeof AbortController !== "undefined" ? new AbortController() : null;
     const timer = controller ? setTimeout(() => controller.abort(), ms) : null;

@@ -16,10 +16,12 @@
   <meta name="twitter:title" content="basement-server: live">
   <meta name="twitter:description" content="Read-only live homelab dashboard for basement-server: system metrics, containers, S.M.A.R.T. drive health, and uptime probes.">
   <meta name="twitter:image" content="https://www.mjsimone.com/homelab/og-preview.png">
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><defs><linearGradient id='g' x1='0' y1='0' x2='1' y2='1'><stop offset='0' stop-color='%2372b4f5'/><stop offset='1' stop-color='%23356ebf'/></linearGradient></defs><rect x='1.5' y='1.5' width='61' height='61' rx='11' fill='url(%23g)' stroke='%23daefff' stroke-width='3'/><text x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='Arial,sans-serif' font-weight='700' font-size='28'><tspan fill='%23c8e8ff'>M</tspan><tspan fill='%23ffffff'>S</tspan></text></svg>">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="../favicon.ico" sizes="32x32">
+  <link rel="apple-touch-icon" href="../apple-touch-icon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,300;0,400;0,500;0,600;1,300&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,200;0,300;0,400;0,500;1,200&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="homelab.css">
 </head>
 <body>
@@ -38,14 +40,7 @@
 
             <!-- Column 1: Monitoring -->
             <div class="services-group">
-              <button type="button" class="group-toggle" aria-expanded="true" data-group="monitoring">
-                <div class="service-group-icon" style="-webkit-mask-image:url('https://cdn.jsdelivr.net/npm/@mdi/svg@latest/svg/monitor-dashboard.svg');mask-image:url('https://cdn.jsdelivr.net/npm/@mdi/svg@latest/svg/monitor-dashboard.svg');"></div>
-                <h2 class="service-group-name">Monitoring</h2>
-                <svg class="group-chevron" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                  <path fill="none" d="M0 0h24v24H0z"></path>
-                  <path d="M7.41 8.59 12 13.17l4.59-4.58L18 10l-6 6-6-6z"></path>
-                </svg>
-              </button>
+              <h2 class="service-group-name">monitoring/</h2>
 
               <ul class="services-list" data-group-list="monitoring">
                 <li class="service">
@@ -62,6 +57,9 @@
                           <div class="service-name">Glances</div>
                           <div class="service-description">Live activity monitor</div>
                         </div>
+                        <svg class="service-open-icon" viewBox="0 -960 960 960" width="15" height="15" fill="currentColor" aria-hidden="true">
+                          <path d="M212.31-140Q182-140 161-161q-21-21-21-51.31v-535.38Q140-778 161-799q21-21 51.31-21h255.38v60H212.31q-4.62 0-8.46 3.85-3.85 3.84-3.85 8.46v535.38q0 4.62 3.85 8.46 3.84 3.85 8.46 3.85h535.38q4.62 0 8.46-3.85 3.85-3.84 3.85-8.46v-255.38h60v255.38Q820-182 799-161q-21 21-51.31 21H212.31Zm175.69-205.54-42.46-42.46L717.54-760H560v-60h260v260h-60v-157.54L388-345.54Z"></path>
+                        </svg>
                       </div>
                     </a>
                   </div>
@@ -82,6 +80,9 @@
                           <div class="service-name">Dockhand</div>
                           <div class="service-description">Docker management</div>
                         </div>
+                        <svg class="service-open-icon" viewBox="0 -960 960 960" width="15" height="15" fill="currentColor" aria-hidden="true">
+                          <path d="M212.31-140Q182-140 161-161q-21-21-21-51.31v-535.38Q140-778 161-799q21-21 51.31-21h255.38v60H212.31q-4.62 0-8.46 3.85-3.85 3.84-3.85 8.46v535.38q0 4.62 3.85 8.46 3.84 3.85 8.46 3.85h535.38q4.62 0 8.46-3.85 3.85-3.84 3.85-8.46v-255.38h60v255.38Q820-182 799-161q-21 21-51.31 21H212.31Zm175.69-205.54-42.46-42.46L717.54-760H560v-60h260v260h-60v-157.54L388-345.54Z"></path>
+                        </svg>
                       </div>
                       <div class="service-container">
                         <div class="service-block">
@@ -120,6 +121,9 @@
                           <div class="service-name">Scrutiny</div>
                           <div class="service-description">Drive health</div>
                         </div>
+                        <svg class="service-open-icon" viewBox="0 -960 960 960" width="15" height="15" fill="currentColor" aria-hidden="true">
+                          <path d="M212.31-140Q182-140 161-161q-21-21-21-51.31v-535.38Q140-778 161-799q21-21 51.31-21h255.38v60H212.31q-4.62 0-8.46 3.85-3.85 3.84-3.85 8.46v535.38q0 4.62 3.85 8.46 3.84 3.85 8.46 3.85h535.38q4.62 0 8.46-3.85 3.85-3.84 3.85-8.46v-255.38h60v255.38Q820-182 799-161q-21 21-51.31 21H212.31Zm175.69-205.54-42.46-42.46L717.54-760H560v-60h260v260h-60v-157.54L388-345.54Z"></path>
+                        </svg>
                       </div>
                       <div class="service-container">
                         <div class="service-block">
@@ -154,6 +158,9 @@
                           <div class="service-name">Gatus</div>
                           <div class="service-description">Health status page</div>
                         </div>
+                        <svg class="service-open-icon" viewBox="0 -960 960 960" width="15" height="15" fill="currentColor" aria-hidden="true">
+                          <path d="M212.31-140Q182-140 161-161q-21-21-21-51.31v-535.38Q140-778 161-799q21-21 51.31-21h255.38v60H212.31q-4.62 0-8.46 3.85-3.85 3.84-3.85 8.46v535.38q0 4.62 3.85 8.46 3.84 3.85 8.46 3.85h535.38q4.62 0 8.46-3.85 3.85-3.84 3.85-8.46v-255.38h60v255.38Q820-182 799-161q-21 21-51.31 21H212.31Zm175.69-205.54-42.46-42.46L717.54-760H560v-60h260v260h-60v-157.54L388-345.54Z"></path>
+                        </svg>
                       </div>
                       <div class="service-container">
                         <div class="service-block">
@@ -177,14 +184,7 @@
 
             <!-- Column 2: Downloads -->
             <div class="services-group">
-              <button type="button" class="group-toggle" aria-expanded="true" data-group="downloads">
-                <div class="service-group-icon" style="-webkit-mask-image:url('https://cdn.jsdelivr.net/npm/@mdi/svg@latest/svg/download-circle.svg');mask-image:url('https://cdn.jsdelivr.net/npm/@mdi/svg@latest/svg/download-circle.svg');"></div>
-                <h2 class="service-group-name">Downloads</h2>
-                <svg class="group-chevron" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                  <path fill="none" d="M0 0h24v24H0z"></path>
-                  <path d="M7.41 8.59 12 13.17l4.59-4.58L18 10l-6 6-6-6z"></path>
-                </svg>
-              </button>
+              <h2 class="service-group-name">downloads/</h2>
 
               <ul class="services-list" data-group-list="downloads">
                 <li class="service">
@@ -244,14 +244,7 @@
 
             <!-- Column 3: Utilities -->
             <div class="services-group">
-              <button type="button" class="group-toggle" aria-expanded="true" data-group="utilities">
-                <div class="service-group-icon" style="-webkit-mask-image:url('https://cdn.jsdelivr.net/npm/@mdi/svg@latest/svg/tools.svg');mask-image:url('https://cdn.jsdelivr.net/npm/@mdi/svg@latest/svg/tools.svg');"></div>
-                <h2 class="service-group-name">Utilities</h2>
-                <svg class="group-chevron" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                  <path fill="none" d="M0 0h24v24H0z"></path>
-                  <path d="M7.41 8.59 12 13.17l4.59-4.58L18 10l-6 6-6-6z"></path>
-                </svg>
-              </button>
+              <h2 class="service-group-name">utilities/</h2>
 
               <ul class="services-list" data-group-list="utilities">
                 <li class="service">
@@ -332,14 +325,7 @@
 
             <!-- Column 4: Media (+ Media Utilities sub-group) -->
             <div class="services-group">
-              <button type="button" class="group-toggle" aria-expanded="true" data-group="media">
-                <div class="service-group-icon" style="-webkit-mask-image:url('https://cdn.jsdelivr.net/npm/@mdi/svg@latest/svg/play-box-multiple.svg');mask-image:url('https://cdn.jsdelivr.net/npm/@mdi/svg@latest/svg/play-box-multiple.svg');"></div>
-                <h2 class="service-group-name">Media</h2>
-                <svg class="group-chevron" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                  <path fill="none" d="M0 0h24v24H0z"></path>
-                  <path d="M7.41 8.59 12 13.17l4.59-4.58L18 10l-6 6-6-6z"></path>
-                </svg>
-              </button>
+              <h2 class="service-group-name">media/</h2>
 
               <ul class="services-list" data-group-list="media">
                 <li class="service">
@@ -397,14 +383,7 @@
 
                 <!-- Sub-group: Media Utilities -->
                 <div class="services-group subgroup">
-                  <button type="button" class="group-toggle" aria-expanded="true" data-group="media-utilities">
-                    <div class="service-group-icon" style="-webkit-mask-image:url('https://cdn.jsdelivr.net/npm/@mdi/svg@latest/svg/cog-outline.svg');mask-image:url('https://cdn.jsdelivr.net/npm/@mdi/svg@latest/svg/cog-outline.svg');"></div>
-                    <h2 class="service-group-name">Media Utilities</h2>
-                    <svg class="group-chevron" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                      <path fill="none" d="M0 0h24v24H0z"></path>
-                      <path d="M7.41 8.59 12 13.17l4.59-4.58L18 10l-6 6-6-6z"></path>
-                    </svg>
-                  </button>
+                  <h2 class="service-group-name">media utilities/</h2>
 
                   <ul class="services-list" data-group-list="media-utilities">
                     <li class="service">

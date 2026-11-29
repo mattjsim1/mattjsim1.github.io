@@ -33,7 +33,7 @@ button {
   cursor: pointer;
 }
 
-/* Understated greeting (exact custom.css colors + centered Welcome home. with left upright prompt) */
+/* Understated greeting (centered white Welcome home. with muted prompt) */
 #welcome-greeting {
   position: absolute;
   top: 16px;
@@ -52,25 +52,17 @@ button {
 .greeting-text {
   white-space: nowrap;
   line-height: 1.2;
-  color: transparent;
-  background-image:
-    linear-gradient(105deg, rgba(255, 255, 255, 0) 40%, rgba(255, 255, 255, 0.95) 50%, rgba(255, 255, 255, 0) 60%),
-    linear-gradient(180deg, #ffffff 0%, #d9dee6 35%, #9aa3ae 55%, #e8ecf1 75%, #b8c0ca 100%);
-  background-size: 300% 100%, 100% 100%;
-  background-repeat: no-repeat;
-  -webkit-background-clip: text;
-  background-clip: text;
-  animation: welcome-sheen 12s ease-in-out infinite;
+  color: #ffffff;
 }
 
 .greeting-prompt {
   grid-column: 1;
   justify-self: end;
-  font-weight: 300;
+  font-weight: 200;
   font-style: normal;
   font-size: 32px;
   letter-spacing: 5px;
-  opacity: 0.30;
+  opacity: 0.5;
 }
 
 .greeting-center {
@@ -82,11 +74,11 @@ button {
 }
 
 .greeting-text {
-  font-weight: 300;
+  font-weight: 200;
   font-style: italic;
   font-size: 32px;
   letter-spacing: 5px;
-  opacity: 0.55;
+  opacity: 1;
 }
 
 .greeting-cursor {
@@ -97,13 +89,13 @@ button {
   height: 26px;
   margin-left: 2px;
   border-radius: 1px;
-  background: linear-gradient(180deg, #ffffff 0%, #d9dee6 35%, #9aa3ae 55%, #e8ecf1 75%, #b8c0ca 100%);
-  opacity: 0.20;
+  background: #ffffff;
+  opacity: 0.5;
   animation: cursor-blink 2.5s steps(1, end) infinite;
 }
 
 @keyframes cursor-blink {
-  0%, 40% { opacity: 0.20; }
+  0%, 40% { opacity: 0.5; }
   40.01%, 100% { opacity: 0; }
 }
 
@@ -125,16 +117,6 @@ button {
     height: 20px;
     bottom: 4px;
   }
-}
-
-@keyframes welcome-sheen {
-  0%, 70% { background-position: 150% 0, 0 0; }
-  100%    { background-position: -50% 0, 0 0; }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .greeting-prompt,
-  .greeting-text { animation: none; }
 }
 
 /* Main Homepage container & stepped Tailwind breakpoints */
@@ -194,53 +176,14 @@ button {
   padding: 0;
 }
 
-/* Group headings (icon + name at 55% opacity) */
-.group-toggle {
-  display: flex;
-  width: 100%;
-  align-items: center;
-  user-select: none;
-  opacity: 0.55;
-  text-align: left;
-}
-
-.service-group-icon {
-  width: 28px;
-  height: 28px;
-  margin-right: 8px;
-  flex-shrink: 0;
-  background-color: #ffffff;
-  -webkit-mask-position: center;
-  mask-position: center;
-  -webkit-mask-size: contain;
-  mask-size: contain;
-  -webkit-mask-repeat: no-repeat;
-  mask-repeat: no-repeat;
-}
-
+/* Group headings (static lowercase white) */
 h2.service-group-name {
   font-size: 20px;
-  font-weight: 500;
+  font-weight: 400;
   line-height: 28px;
   color: #ffffff;
   opacity: 1;
-}
-
-.group-chevron {
-  width: 20px;
-  height: 20px;
-  margin-left: auto;
-  color: #ffffff;
-  opacity: 0;
-  transition: opacity 0.15s ease, transform 0.15s ease;
-}
-
-.group-toggle:hover .group-chevron {
-  opacity: 1;
-}
-
-.group-toggle[aria-expanded="false"] .group-chevron {
-  transform: rotate(-90deg);
+  text-transform: lowercase;
 }
 
 ul.services-list {
@@ -248,10 +191,6 @@ ul.services-list {
   flex-direction: column;
   margin-top: 12px;
   list-style: none;
-}
-
-ul.services-list.is-collapsed {
-  display: none;
 }
 
 /* Service cards — exact Homepage styling + custom.css hover glow */
@@ -262,7 +201,7 @@ li.service {
 li.service > div:first-child {
   position: relative;
   overflow: clip;
-  font-weight: 500;
+  font-weight: 400;
   background-color: rgba(255, 255, 255, 0.05);
   border-radius: 6px;
   padding: 4px;
@@ -272,7 +211,7 @@ li.service > div:first-child {
   box-shadow:
     0 4px 6px -1px rgba(15, 23, 42, 0.2),
     0 2px 4px -2px rgba(15, 23, 42, 0.2);
-  color: #ffffff;
+  color: #d4d4d4;
   transition: box-shadow 0.35s ease, transform 0.35s ease, border-color 0.35s ease, background-color 0.25s ease;
 }
 
@@ -290,21 +229,21 @@ li.service > div:first-child:has(> a.service-link):hover {
     0 0 32px rgba(120, 100, 240, 0.18);
 }
 
-/* Subtle open-view arrow on clickable cards (positioned in the title row, clear of top-right tags) */
-a.service-link .service-title::after {
-  content: "\2197";
+/* Subtle open-view icon on clickable cards (positioned in the title row, clear of top-right tags) */
+.service-open-icon {
   margin-left: auto;
-  padding-right: 10px;
-  padding-top: 8px;
-  font-size: 13px;
-  line-height: 1;
+  margin-right: 10px;
+  margin-top: 8px;
+  width: 15px;
+  height: 15px;
+  flex-shrink: 0;
   color: rgba(255, 255, 255, 0.45);
   transition: color 0.2s ease, transform 0.2s ease;
 }
 
-li.service > div:first-child:has(> a.service-link):hover .service-title::after {
+li.service > div:first-child:has(> a.service-link):hover .service-open-icon {
   color: #ffffff;
-  transform: translate(2px, -2px);
+  transform: translate(1.5px, -1.5px);
 }
 
 /* Subtle slow-breathing halo around the interactive Monitoring stack */
@@ -360,6 +299,7 @@ ul[data-group-list="monitoring"] {
   height: 32px;
   object-fit: contain;
   display: block;
+  filter: grayscale(1) brightness(1.1);
 }
 
 .service-name-wrap {
@@ -370,14 +310,14 @@ ul[data-group-list="monitoring"] {
 
 .service-name {
   font-size: 14px;
-  font-weight: 500;
+  font-weight: 400;
   line-height: 20px;
-  color: #ffffff;
+  color: #d4d4d4;
 }
 
 .service-description {
   font-size: 12px;
-  font-weight: 400;
+  font-weight: 300;
   line-height: 16px;
   color: #888888;
 }
@@ -400,7 +340,7 @@ ul[data-group-list="monitoring"] {
   padding: 2px 6px;
   border-radius: 0 0 3px 3px;
   font-size: 8px;
-  font-weight: 600;
+  font-weight: 500;
   line-height: 12px;
   letter-spacing: 0.1px;
   text-transform: uppercase;
@@ -430,16 +370,16 @@ ul[data-group-list="monitoring"] {
 
 .service-block-value {
   font-size: 14px;
-  font-weight: 300;
+  font-weight: 200;
   line-height: 20px;
   letter-spacing: 0.1px;
-  color: #ffffff;
+  color: #d4d4d4;
   white-space: nowrap;
 }
 
 .service-block-label {
   font-size: 12px;
-  font-weight: 600;
+  font-weight: 500;
   line-height: 16px;
   letter-spacing: 0.1px;
   text-transform: uppercase;
@@ -459,7 +399,7 @@ ul[data-group-list="monitoring"] {
   margin-top: 4px;
   border-radius: 6px;
   background-color: rgba(15, 23, 42, 0.2);
-  color: #ffffff;
+  color: #d4d4d4;
   display: flex;
   align-items: center;
   position: relative;
@@ -468,7 +408,7 @@ ul[data-group-list="monitoring"] {
 
 .jf-title {
   font-size: 12px;
-  font-weight: 500;
+  font-weight: 400;
   margin: 0 8px;
   flex: 1;
   white-space: nowrap;
@@ -507,8 +447,8 @@ ul[data-group-list="monitoring"] {
 
 .jf-time {
   font-size: 12px;
-  font-weight: 500;
-  color: #ffffff;
+  font-weight: 400;
+  color: #d4d4d4;
   margin-left: auto;
   margin-right: 8px;
   position: relative;
