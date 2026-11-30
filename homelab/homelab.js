@@ -84,6 +84,7 @@
         return;
       }
       const { snap, source } = loaded;
+      if (!document.getElementById("m-dh-running")) return;
 
       if (snap.dockhand) {
         document.getElementById("m-dh-running").textContent = snap.dockhand.running;
