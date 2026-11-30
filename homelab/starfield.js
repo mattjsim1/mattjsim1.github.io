@@ -212,7 +212,7 @@
     const k = dt * 60;
 
     ctx.globalAlpha = 1;
-    ctx.fillStyle = "#05070d";
+    ctx.fillStyle = "#000000";
     ctx.fillRect(0, 0, W, H);
 
     for (const s of stars) {
