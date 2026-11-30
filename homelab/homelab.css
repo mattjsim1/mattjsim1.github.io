@@ -138,9 +138,6 @@ button {
     gap: 4px 10px;
     padding: 0 12px;
   }
-  #inner_wrapper > .container {
-    padding-top: 92px;
-  }
   .greeting-prompt,
   .greeting-text {
     font-size: 18px;
@@ -165,6 +162,12 @@ button {
   flex-direction: column;
   justify-content: flex-start;
   z-index: 10;
+}
+
+@media (max-width: 820px) {
+  #inner_wrapper > .container {
+    padding-top: 112px;
+  }
 }
 
 @media (min-width: 640px) {
